@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Burj Al Nakhil — 3D walkthrough</title>
 <style>
   :root { --ink:#14130f; --paper:#f6f2ea; --accent:#c98b4b; }
@@ -43,6 +43,59 @@
   #title h2 { margin:0; font-size:44px; font-weight:900; letter-spacing:-.02em; line-height:.98; }
   #title p { margin:8px 0 0; font-size:14px; opacity:.75; letter-spacing:.03em; }
   body.capture #ui { display:none !important; }
+
+  /* ---- compact phone layout; desktop remains unchanged ---- */
+  @media (max-width: 600px) {
+    #brand {
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      left: 16px;
+      right: 16px;
+    }
+    #brand b { font-size: 15px; letter-spacing: .20em; }
+    #brand i { font-size: 10px; letter-spacing: .14em; }
+
+    #floors {
+      top: calc(env(safe-area-inset-top, 0px) + 64px);
+      left: 16px;
+      right: 16px;
+      justify-content: center;
+      gap: 8px;
+    }
+    #floors button {
+      min-width: 42px;
+      min-height: 44px;
+      padding: 10px 0;
+      font-size: 12px;
+    }
+
+    #title {
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 120px);
+      max-width: none;
+    }
+    #title h2 { font-size: clamp(28px, 8vw, 34px); }
+    #title p { margin-top: 6px; font-size: 12px; }
+
+    #hint {
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 68px);
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.35;
+      letter-spacing: .02em;
+    }
+    #dock {
+      left: 16px;
+      right: 16px;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
+      justify-content: center;
+      gap: 8px;
+    }
+    #dock .pill { min-height: 44px; padding: 10px 14px; font-size: 12px; }
+  }
+
 </style></head>
 <body>
 <canvas id="c"></canvas>
